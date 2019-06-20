@@ -44,5 +44,121 @@ These are filters used by the abstract class that is used to prepare variables f
 
 | Name | Passed parameters | Description | 
 | ---- | ----------------- | ----------- | 
-| ``'linden_template_data'`` | ``$data`` The array of data.  | The array of data that is loaded within a template, usually customizer options, meta data and general options. |
-| ``'linden_($template}_properties'`` | ``$properties`` The array of properties.  | The array of prepared properties that are used in an actual templates. Please replace {$template} for the template you're referring to, for example, ``'linden_singular_template'``. |
+| ``'linden_template_data'`` | ``$data`` The array of data.  | The array of data that is loaded within a template, usually customizer options, metadata and general options. |
+| ``'linden_($template}_properties'`` | ``$properties`` The array of properties.  | The array of prepared properties that are used in actual templates. Please replace {$template} for the template you're referring to, for example, ``'linden_singular_template'``. |
+
+## Adding Customizer, Meta and Option Fields, Scripts, Styles, Menus
+With the ``'linden_configurations'`` filter hook, any of the Theme configurations can be changed. This included the configurations for meta boxes, customizer fields and options pages. The following code alters some of the configurations. 
+
+These configurations follow the format as described in the WIKI of each of their modules, as configurations are inserted into a module (such as the [WP Custom Fields](https://github.com/makeitworkpress/wp-custom-fields) Module).
+
+```php
+
+add_filter('linden_configurations', function($config) {
+
+    // Adds a new style, according to the specifications of WP Enqueue on https://github.com/makeitworkpress/wp-enqueue
+    $config['enqueue'][] =  ['handle' => 'linden-second', 'src' => get_template_directory_uri() . '/assets/css/linden.second.css'];
+
+    // Registers a new menu, according to the specifications of WP Register on https://github.com/makeitworkpress/wp-register
+    $config['register']['menus']['secondary'] = __('Secondary Navigation', 'linden');                                
+
+    // Registers a new post type, according to the specifications of WP Register on  https://github.com/makeitworkpress/wp-register
+    $config['register']['postTypes'][] = [
+        'name'      => 'clients',
+        'plural'    => __( 'Clients', 'linden' ),
+        'singular'  => __( 'Client', 'linden' ),
+        'args'      => [
+            'menu_icon'     => 'dashicons-admin-users', 
+            'has_archive'   => true, 
+            'show_in_rest'  => true, 
+            'supports'      => ['author', 'editor', 'thumbnail', 'title']
+        ],
+        'slug'      => 'client'
+    ];  
+    
+    // Example of registering a new customizer panel, according to the specifications of WP Custom Fields on  https://github.com/makeitworkpress/wp-custom-fields
+    $config['settings'][] = [ 
+        'description'   => __('General Customizer settings for the Linden Theme.', 'linden'),
+        'id'            => 'linden_general',
+        'title'         => __('Linden', 'linden'), 
+        'sections'      => [
+            [
+                'id'            => 'custom_section',
+                'priority'      => 2,
+                'title'         => __('Custom Section', 'linden'), 
+                'fields'        => [
+                    [
+                        'default'       => '',
+                        'id'            => 'additional_logo',
+                        'title'         => __('Additional Logo Image', 'linden'),
+                        'type'          => 'media',
+                    ]                            
+                ]          
+            ],
+        ]
+    ];         
+
+    // Adds a new tab to the existing options page, according to the specifications of WP Custom Fields on  https://github.com/makeitworkpress/wp-custom-fields
+    $config['settings']['options']['sections']['new'] = [ 
+        'icon'          => 'settings',
+        'id'            => 'new',
+        'title'         => __('New Settings', 'linden'),
+        'description'   => __('Newly added settings', 'linden'),
+        'fields'        => [                                                                        
+            [
+                'columns'       => 'half',
+                'description'   => __('Some description', 'linden'),
+                'id'            => 'password',
+                'title'         => __('Some Title', 'linden'),
+                'type'          => 'input',
+                'subtype'       => 'password'
+            ],
+            [
+                'columns'       => 'half',
+                'default'       => '',
+                'description'   => __('Choose something', 'linden'),
+                'id'            => 'select',
+                'options'       => [
+                    'one'       => __('One', 'linden'),
+                    'two'       => __('Two', 'linden')
+                ],
+                'title'         => __('Select', 'linden'),
+                'type'          => 'select'
+            ]  
+        ]
+    ];        
+    
+    // Example of adding a metabox to a post, according to the specifications of WP Custom Fields on  https://github.com/makeitworkpress/wp-custom-fields
+    $config['settings'][] = [ 
+        'frame'     => 'meta',  
+        'id'        => 'your_meta_key',
+        'title'     => __('Meta Fields', 'linden'),
+        'screen'    => ['post'],
+        'type'      => 'post',
+        'context'   => 'normal',
+        'priority'  => 'default',
+        'sections'  => [
+            'general' => [
+                'id'        => 'section_one',
+                'title'     => __('Default Options', 'linden'),
+                'icon'      => 'settings',
+                'tabs'      => false,
+                'fields'    => [
+                    [
+                        'id'            => 'subtitle',
+                        'title'         => __('Subtitle', 'linden'),
+                        'description'   => __('Adds a subtitle.', 'linden'),
+                        'type'          => 'textarea',
+                        'rows'          => 3          
+                    ],
+                ]
+            ]
+        ]
+    ];
+
+    return $config;
+
+});
+
+```
+
