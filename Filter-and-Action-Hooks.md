@@ -78,8 +78,9 @@ add_filter('linden_configurations', function($config) {
     
     // Example of registering a new customizer panel, according to the specifications of WP Custom Fields on  https://github.com/makeitworkpress/wp-custom-fields
     $config['settings'][] = [ 
-        'description'   => __('General Customizer settings for the Linden Theme.', 'linden'),
-        'id'            => 'linden_general',
+        'frame'         => 'customizer', 
+        'description'   => __('Custom Customizer settings for the Linden Theme.', 'linden'),
+        'id'            => 'custom_customizer',
         'title'         => __('Linden', 'linden'), 
         'sections'      => [
             [
