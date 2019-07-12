@@ -32,7 +32,7 @@ The Linden WordPress Theme uses the following dependencies developed by Make it 
 These dependencies are included using composer. For more details on the functioning of these dependencies, visit the repositories of each respective dependency.
 
 ### Alternate Template Structure
-In contrary to how WordPress usually handles its templates files, the Linden theme places all templates inside the templates folder. Please find the folder structure for the Waterfall theme below:
+In contrary to how WordPress usually handles its templates files, the Linden theme places all templates inside the templates folder. Please find the folder structure for the Linden theme below:
 * Assets: Contains all assets, such as CSS and LESS files, JavaScript files and images.
 * Classes: Contains all PHP classes, including the classes for booting the theme, and setting up modules.
 * Classes\Views: Contains all the classes loading the data to be displayed in templates.
