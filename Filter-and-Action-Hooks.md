@@ -4,7 +4,7 @@ The Linden WordPress theme has some filters hooks which allow you to modify sett
 In the current version, the Linden term does not use action hooks.
 
 ## Filter Hooks
-Waterfall utilizes many filter hooks, which are categorized below per file
+Linden utilizes many filter hooks, which are categorized below per file
 
 ### General Filter Hooks
 These are general filters described in classes/linden.php.
