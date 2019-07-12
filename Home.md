@@ -15,8 +15,8 @@ The Linden WordPress theme has basic options available in the options screen to 
 ## Customization
 The Linden theme has some settings in the customizer screen which allow you to customize the layout, colours and typography. Find more information on the [Customization Wiki Page](https://github.com/makeitworkpress/linden/wiki/Customization).  
 
-## Extending Waterfall
-Find more information on extending the Waterfall theme within the [Filter and Action Hooks Wiki](https://github.com/makeitworkpress/linden/wiki/Filter-and-Action-Hooks) reference.
+## Extending Linden
+Find more information on extending the Linden theme within the [Filter and Action Hooks Wiki](https://github.com/makeitworkpress/linden/wiki/Filter-and-Action-Hooks) reference.
 
 In addition, you can add custom fields, options, customizer settings and easily if you are a developer using some of the hooks described in the page mentioned before. These follow the structure as described in the WIKI for [WP Custom Fields]((https://github.com/makeitworkpress/wp-custom-fields))
 
