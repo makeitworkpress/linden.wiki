@@ -13,7 +13,7 @@ That wasn't too hard, wasn't it?
 The Linden WordPress theme has basic options available in the options screen to allow you to add Google Analytics and perform basic optimizations. Find more information on the [Settings Wiki Page](https://github.com/makeitworkpress/linden/wiki/Basic-Settings).  
 
 ## Customization
-The Linden theme has some settings in the customizer screen which allow you to customize the layout, colours and typography. These settings are automatically extended when new post types are registered. Find more information on the [Customization Wiki Page](https://github.com/makeitworkpress/linden/wiki/Customization).  
+The Linden theme has some settings in the customizer screen which allow you to customize the layout, colours and typography. Find more information on the [Customization Wiki Page](https://github.com/makeitworkpress/linden/wiki/Customization).  
 
 ## Extending Waterfall
 Find more information on extending the Waterfall theme within the [Filter and Action Hooks Wiki](https://github.com/makeitworkpress/linden/wiki/Filter-and-Action-Hooks) reference.
