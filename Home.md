@@ -2,6 +2,8 @@ Welcome to the Linden Wiki! Here you can find more information concerning the in
 
 The linden Portfolio theme supports posts and has a special post type for displaying projects and work in a portfolio style.
 
+A live website using the Linden WordPress theme can be found [here](https://tinekevanlindenberg.com). Linden is maintained by [Make it WorkPress](https://www.makeitworkpress.com/wordpress-themes/linden/)
+
 ## Installation
 * Download the ZIP file for the latest [release](https://github.com/makeitworkpress/linden/releases)
 * Rename the file to linden
